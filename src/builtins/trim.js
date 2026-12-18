@@ -44,8 +44,8 @@ function trimRunes(text, left, right, shouldTrim) {
 }
 
 function trimCutset(name, text, cutset, left, right) {
-  operandOf(name, 0, text, 'string');
-  operandOf(name, 1, cutset, 'string');
+  operandOf(name, 1, text, 'string');
+  operandOf(name, 2, cutset, 'string');
   if (cutset === '') {
     return text;
   }
@@ -67,16 +67,16 @@ defineBuiltin('trim_right', {
 
 defineBuiltin('trim_prefix', {
   fn: ([s, prefix]) => {
-    operandOf('trim_prefix', 0, s, 'string');
-    operandOf('trim_prefix', 1, prefix, 'string');
+    operandOf('trim_prefix', 1, s, 'string');
+    operandOf('trim_prefix', 2, prefix, 'string');
     return s.startsWith(prefix) ? s.slice(prefix.length) : s;
   },
 });
 
 defineBuiltin('trim_suffix', {
   fn: ([s, suffix]) => {
-    operandOf('trim_suffix', 0, s, 'string');
-    operandOf('trim_suffix', 1, suffix, 'string');
+    operandOf('trim_suffix', 1, s, 'string');
+    operandOf('trim_suffix', 2, suffix, 'string');
     return suffix !== '' && s.endsWith(suffix)
       ? s.slice(0, s.length - suffix.length)
       : s;
@@ -85,7 +85,7 @@ defineBuiltin('trim_suffix', {
 
 defineBuiltin('trim_space', {
   fn: ([s]) => {
-    operandOf('trim_space', 0, s, 'string');
+    operandOf('trim_space', 1, s, 'string');
     return trimRunes(s, true, true, (rune) => isGoSpace(rune.codePointAt(0)));
   },
 });
