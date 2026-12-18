@@ -144,7 +144,7 @@ function decodeBase64(s, alphabet) {
 
 /** The string operand of builtin `name`. */
 function stringArg(name, args) {
-  return operandOf(name, 0, args[0], 'string');
+  return operandOf(name, 1, args[0], 'string');
 }
 
 function base64Decode(name, s, alphabet) {
