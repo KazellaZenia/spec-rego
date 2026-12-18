@@ -43,7 +43,7 @@ defineBuiltin('object.union_n', {
     for (let index = 0; index < objects.length; index += 1) {
       const element = objects[index];
       if (!isObject(element)) {
-        throw operandElementError('object.union_n', 1, index, element, 'object');
+        throw operandElementError('object.union_n', 1, objects, element, 'object');
       }
       result = unionObjects(result, element);
     }
