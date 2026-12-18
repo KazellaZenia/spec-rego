@@ -261,7 +261,7 @@ function sha256Words(data) {
 }
 
 function digest(name, text, words, little) {
-  operandOf(name, 0, text, 'string');
+  operandOf(name, 1, text, 'string');
   return toHex(words(pad(utf8(text), little)), little);
 }
 
